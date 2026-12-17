@@ -1,0 +1,53 @@
+defaults:
+- _self_
+- downstream_config
+
+# Optuna hyperparameter optimization configuration
+optuna:
+  study_name: "classifier_hpo"
+  storage: null  # Or SQLite/PostgreSQL URL
+  n_trials: 50
+  n_jobs: 1
+  
+  # Hyperparameter search spaces
+  search_space:
+    embedding_model:
+      type: "categorical"
+      choices:
+        - "sentence-transformers/all-MiniLM-L6-v2"
+        - "sentence-transformers/all-mpnet-base-v2"
+        - "sentence-transformers/paraphrase-MiniLM-L6-v2"
+        - "sentence-transformers/all-distilroberta-v1"
+        - "BAAI/bge-small-en-v1.5"
+        - "BAAI/bge-base-en-v1.5"
+        - "FremyCompany/BioLORD-2023"
+        - "thomas-sounack/BioClinical-ModernBERT-base"
+    
+    learning_rate:
+      type: "float"
+      low: 0.000001
+      high: 0.1
+      log: true
+    
+    batch_size:
+      type: "categorical"
+      choices: [4, 8, 16, 32, 64, 128, 256]
+    
+    
+    hidden_dim:
+      type: "categorical"
+      choices: [64, 128, 256, 512, 1024, 2048, 4096]
+    
+    pooling:
+      type: "categorical"
+      choices: ["mean", "max", "first"]
+    
+    loss_function:
+      type: "categorical"
+      choices: ["BCEWithLogitsLoss", ]
+    
+    dropout:
+      type: "float"
+      low: 0.1
+      high: 0.5
+      log: false

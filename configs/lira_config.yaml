@@ -1,0 +1,6 @@
+defaults:
+- _self_
+- downstream_config
+lira:
+  num_shadow_models: 256
+  num_canaries: 50

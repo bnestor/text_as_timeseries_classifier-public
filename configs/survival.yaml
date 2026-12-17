@@ -1,0 +1,51 @@
+# survival.yaml
+# Configuration for text as time series classification for survival classification 
+
+# Model configuration
+model:
+  embedding_model_name: "sentence-transformers/all-MiniLM-L6-v2"  # or other SentenceTransformer model
+  hidden_dim: 256
+  pooling: "mean"  # Options: "mean", "max", "first"
+  padding: "max_length"  # or null for dynamic padding
+  max_sequence_length: 128
+
+# Data paths
+data:
+  train_data_path: "path/to/train_data.csv"
+  validation_data_path: "path/to/validation_data.csv"
+  test_data_path: "path/to/test_data.csv"
+
+# Training configuration
+training:
+  test: false  # Set to true for testing mode
+  learning_rate: 1e-3
+  batch_size: 32
+  max_epochs: 100
+  early_stopping_patience: 10
+  precision: 32  # Use 32-bit precision for DP-SGD
+  num_workers: 4
+
+# Task configuration
+task:
+  setting: "static"  # or other settings as needed?
+  name: "survival classification"  # Task name/type
+
+  # Output directory
+  output_dir: "outputs/classifier"
+
+  # Task-specific configurations (based on comments in code)
+  # Uncomment and modify as needed:
+
+  # # Line number example
+  input_data:
+    cutoff: "at_first_event"
+    cutoff_arg: "PROCEDURE//START//Biopsy"
+
+  inclusion_criteria:
+    min_num_events: null
+    has_event: "PROCEDURE//START//Biopsy"
+
+  task_config:
+    code: "survival"
+    exclude_columns: null
+    operation: null
